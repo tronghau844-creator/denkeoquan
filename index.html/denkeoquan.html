@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài Tập Đèn Kéo Quân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Khung cảnh 3D */
+        .san-khau {
+            perspective: 1200px;
+            padding-top: 100px;
+        }
+
+        /* Thân đèn */
+        .long-den {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+            margin: auto;
+            animation: quay-tron 10s linear infinite; /* Tốc độ 10 giây/vòng */
+        }
+
+        /* Lệnh dừng khi di chuột vào */
+        .long-den:hover {
+            animation-play-state: paused;
+        }
+
+        /* Các mặt của đèn */
+        .mat-den {
+            position: absolute;
+            width: 200px;
+            height: 250px;
+            border: 3px solid gold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            background: white;
+            backface-visibility: visible; /* Để nhìn xuyên qua nếu cần */
+        }
+
+        /* Sắp xếp 6 mặt thành vòng tròn */
+        .mat-den:nth-child(1) { transform: rotateY(0deg) translateZ(200px); background: rgba(255,0,0,0.5); }
+        .mat-den:nth-child(2) { transform: rotateY(60deg) translateZ(200px); background: rgba(0,255,0,0.5); }
+        .mat-den:nth-child(3) { transform: rotateY(120deg) translateZ(200px); background: rgba(0,0,255,0.5); }
+        .mat-den:nth-child(4) { transform: rotateY(180deg) translateZ(200px); background: rgba(255,255,0,0.5); }
+        .mat-den:nth-child(5) { transform: rotateY(240deg) translateZ(200px); background: rgba(255,0,255,0.5); }
+        .mat-den:nth-child(6) { transform: rotateY(300deg) translateZ(200px); background: rgba(0,255,255,0.5); }
+
+        /* Hiệu ứng xoay tròn */
+        @keyframes quay-tron {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-gray-800">
+
+    <div class="text-center text-white mt-10">
+        <h1 class="text-3xl font-bold text-yellow-400">ĐÈN KÉO QUÂN 3D</h1>
+        <p class="mt-2 text-gray-300">Rê chuột vào hình để dừng đèn lại</p>
+    </div>
+
+    <div class="san-khau">
+        <div class="long-den">
+            <div class="mat-den">1</div>
+            <div class="mat-den">2</div>
+            <div class="mat-den">3</div>
+            <div class="mat-den">4</div>
+            <div class="mat-den">5</div>
+            <div class="mat-den">6</div>
+        </div>
+    </div>
+
+</body>
+</html>
